@@ -1,33 +1,46 @@
-# Lagos Economic Development Simulator
+# Convergence: The Development Economics Game
 
-A browser-based city economic development simulation game set in Lagos, Nigeria.
+A browser-based turn-based strategy simulation where you guide an emerging economy toward developed-world standards over 50 years.
 
-## 🎮 How to Play
+## Play
 
-You are the **Economic Development Director** of Lagos. Make strategic decisions on infrastructure, policy, trade, and human capital to transform Lagos into a top-tier African megacity over 30 years (2025–2055).
+Open `index.html` in any modern browser. No build step, no server required.
 
-**Each turn (1 year):**
-1. Allocate your budget to policies and investments
-2. Navigate random events (oil shocks, tech booms, flooding...)
-3. Watch your decisions shape the city's growth
+## Concept
 
-## 🏗️ Features
+You are the Chief Development Strategist of a nation at a critical inflection point. Your mandate: transform this country into a modern developed state within a generation. Not just richer — *developed*. Universal education, functioning courts, clean water, reliable power, a social safety net, an innovation economy, and institutions that outlast any single leader.
 
-- **6 Playable Districts** — Lagos Island, Victoria Island, Ikeja, Lekki, Apapa, Mainland
-- **10 Investment Sectors** — Infrastructure, Education, Healthcare, Technology, and more
-- **30+ Policies** — From light rail to fintech zones and Eko Atlantic expansion
-- **20+ Random Events** — Oil crises, elections, pandemics, Nollywood booms
-- **Real-time Dashboard** — GDP, employment, HDI, FDI, satisfaction tracking with sparkline charts
-- **Interactive SVG Map** — Click districts, switch views, track development levels
-- **Save/Load** — Your progress is automatically saved to localStorage
+## Features
 
-## 🚀 Deployment
+- **6 Country Archetypes** — Coastal Trading Hub, Resource-Rich State, Agricultural Heartland, Post-Conflict Rebuilder, Island Digital Leapfrog, Continental Giant
+- **8 Development Pillars** — Income, Institutions, Education, Health, Infrastructure, Social Protection, Environment, Innovation
+- **50+ Policies** — From infrastructure mega-projects to institutional reform
+- **45+ Events** — Economic shocks, climate disasters, tech breakthroughs, political crises
+- **50-Year Timeline** — Guide your nation from 2025 to 2075
+- **Development Index** — Track progress against developed-world benchmarks
+- **Interactive SVG Maps** — Click regions, switch between development/economy/population views
+- **Radar Charts & Benchmark Bars** — Visualize your development profile
+- **Save/Load** — Progress saved to localStorage
 
-Static HTML/CSS/JS — deploy anywhere. No build step required.
-
-## 📄 Tech Stack
+## Tech Stack
 
 - Vanilla HTML, CSS, JavaScript
-- Canvas-based charts
-- SVG map rendering
+- Canvas charts + SVG maps
 - Google Fonts (Inter, Outfit)
+- Zero dependencies, zero build tools
+
+## Architecture
+
+```
+index.html          — Single entry point
+css/style.css       — Design system
+js/scoring.js       — Development index computation
+js/charts.js        — Radar chart, sparklines, benchmark bars
+js/countries.js     — 6 country archetypes
+js/regions.js       — Region system + SVG maps
+js/engine.js        — Core economic simulation
+js/policies.js      — Policy definitions
+js/events.js        — Event pool + triggers
+js/ui.js            — UI controllers
+js/main.js          — Game loop + save/load
+```

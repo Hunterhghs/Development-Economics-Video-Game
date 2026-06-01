@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lagos Economic Development Simulator</title>
-    <meta name="description" content="A city economic development simulation game set in Lagos, Nigeria. Build infrastructure, set policies, and grow Africa's largest megacity.">
+    <title>Convergence — Development Economics Game</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,44 +11,49 @@
 </head>
 <body>
 
-    <!-- ============ INTRO / TITLE SCREEN ============ -->
+    <!-- ============ INTRO SCREEN ============ -->
     <div id="intro-screen" class="intro-screen">
         <div class="intro-particles" id="intro-particles"></div>
         <div class="intro-content">
-            <div class="intro-badge">CITY SIMULATION</div>
+            <div class="intro-badge">DEVELOPMENT ECONOMICS</div>
             <h1 class="intro-title">
-                <span class="title-lagos">LAGOS</span>
-                <span class="title-sub">Economic Development</span>
-                <span class="title-sim">SIMULATOR</span>
+                <span class="title-main">CONVERGENCE</span>
+                <span class="title-sub">The Development Economics Game</span>
+                <span class="title-tagline">Build a Nation. Transform an Economy.</span>
             </h1>
-            <p class="intro-desc">Step into the role of Lagos's Economic Development Director. Make strategic investments, enact transformative policies, and navigate crises to build Africa's most prosperous megacity.</p>
+            <p class="intro-desc">Guide an emerging economy toward developed-world standards. Make strategic investments, build institutions, and navigate crises across 50 years of development.</p>
             <div class="intro-stats">
                 <div class="intro-stat">
                     <span class="intro-stat-value">6</span>
-                    <span class="intro-stat-label">Districts</span>
+                    <span class="intro-stat-label">Archetypes</span>
                 </div>
                 <div class="intro-stat">
-                    <span class="intro-stat-value">30</span>
+                    <span class="intro-stat-value">50</span>
                     <span class="intro-stat-label">Years</span>
                 </div>
                 <div class="intro-stat">
-                    <span class="intro-stat-value">10</span>
-                    <span class="intro-stat-label">Sectors</span>
+                    <span class="intro-stat-value">8</span>
+                    <span class="intro-stat-label">Pillars</span>
                 </div>
                 <div class="intro-stat">
-                    <span class="intro-stat-value">20+</span>
-                    <span class="intro-stat-label">Events</span>
+                    <span class="intro-stat-value">50+</span>
+                    <span class="intro-stat-label">Policies</span>
                 </div>
             </div>
-            <button id="btn-start-game" class="btn-primary btn-glow">
-                <span>Start New Game</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-            <button id="btn-load-game" class="btn-secondary" style="display:none;">
-                <span>Continue Saved Game</span>
-            </button>
+            <button id="btn-start-game" class="btn-primary btn-glow">Choose Your Nation</button>
+            <button id="btn-load-game" class="btn-secondary" style="display:none;">Continue Saved Game</button>
         </div>
         <div class="intro-skyline"></div>
+    </div>
+
+    <!-- ============ COUNTRY SELECT SCREEN ============ -->
+    <div id="country-select-screen" class="country-select-screen hidden">
+        <div class="country-select-header">
+            <h1>Choose Your Nation</h1>
+            <p>Each country archetype presents unique challenges and opportunities on the path to convergence.</p>
+        </div>
+        <div id="country-cards" class="country-cards-grid"></div>
+        <button class="btn-secondary" id="btn-back-to-intro">Back</button>
     </div>
 
     <!-- ============ TUTORIAL OVERLAY ============ -->
@@ -60,46 +64,49 @@
             <p id="tutorial-text"></p>
             <div class="tutorial-actions">
                 <button id="btn-tutorial-skip" class="btn-secondary btn-sm">Skip Tutorial</button>
-                <button id="btn-tutorial-next" class="btn-primary btn-sm">Next →</button>
+                <button id="btn-tutorial-next" class="btn-primary btn-sm">Next</button>
             </div>
         </div>
     </div>
 
-    <!-- ============ MAIN GAME CONTAINER ============ -->
+    <!-- ============ GAME CONTAINER ============ -->
     <div id="game-container" class="game-container hidden">
 
         <!-- TOP BAR -->
         <header class="top-bar">
             <div class="top-bar-left">
                 <div class="logo-mark">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00c77b" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
                 </div>
                 <div class="top-bar-title">
-                    <span class="title-city">Lagos</span>
-                    <span class="title-role">Economic Dev. Director</span>
+                    <span class="title-game">Convergence</span>
+                    <span class="title-role">Chief Development Strategist</span>
                 </div>
             </div>
             <div class="top-bar-center">
-                <div class="year-display">
-                    <span class="year-label">Year</span>
-                    <span class="year-value" id="hud-year">2025</span>
+                <div class="hud-stat">
+                    <span class="hud-label">Year</span>
+                    <span class="hud-value" id="hud-year">2025</span>
                 </div>
-                <div class="budget-display">
-                    <span class="budget-label">Budget</span>
-                    <span class="budget-value" id="hud-budget">₦0B</span>
+                <div class="hud-stat">
+                    <span class="hud-label">Budget</span>
+                    <span class="hud-value" id="hud-budget">$0.0B</span>
                 </div>
-                <div class="score-display">
-                    <span class="score-label">Score</span>
-                    <span class="score-value" id="hud-score">0</span>
+                <div class="hud-stat">
+                    <span class="hud-label">Dev Index</span>
+                    <span class="hud-value" id="hud-devindex">0</span>
                 </div>
             </div>
             <div class="top-bar-right">
-                <div class="alert-badge" id="alert-badge" style="display:none;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                    <span id="alert-count">0</span>
-                </div>
                 <button id="btn-settings" class="icon-btn" title="Settings">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
                 </button>
             </div>
         </header>
@@ -110,21 +117,35 @@
             <!-- LEFT: MAP PANEL -->
             <div class="map-panel">
                 <div class="map-header">
-                    <h2>Lagos Metropolitan Area</h2>
+                    <h2>National Map</h2>
                     <div class="map-controls">
                         <button class="map-btn active" data-view="development" title="Development View">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"/>
+                                <rect x="14" y="3" width="7" height="7"/>
+                                <rect x="3" y="14" width="7" height="7"/>
+                                <rect x="14" y="14" width="7" height="7"/>
+                            </svg>
                         </button>
                         <button class="map-btn" data-view="economy" title="Economy View">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="20" x2="12" y2="10"/>
+                                <line x1="18" y1="20" x2="18" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="16"/>
+                            </svg>
                         </button>
                         <button class="map-btn" data-view="population" title="Population View">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
                         </button>
                     </div>
                 </div>
                 <div class="map-container" id="map-container">
-                    <svg id="lagos-map" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
+                    <svg id="country-map" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
                 </div>
                 <div class="map-legend" id="map-legend">
                     <span class="legend-title">Development Level</span>
@@ -139,58 +160,59 @@
             <!-- RIGHT: DASHBOARD PANEL -->
             <div class="dashboard-panel">
                 <div class="dashboard-tabs">
-                    <button class="tab-btn active" data-tab="overview">Overview</button>
-                    <button class="tab-btn" data-tab="sectors">Sectors</button>
-                    <button class="tab-btn" data-tab="districts">Districts</button>
+                    <button class="tab-btn active" data-tab="pillars">Pillars</button>
+                    <button class="tab-btn" data-tab="economy">Economy</button>
+                    <button class="tab-btn" data-tab="regions">Regions</button>
                 </div>
 
-                <!-- Overview Tab -->
-                <div class="tab-content active" id="tab-overview">
-                    <div class="kpi-grid" id="kpi-grid"></div>
+                <!-- Pillars Tab -->
+                <div class="tab-content active" id="tab-pillars">
+                    <canvas id="radar-chart" width="400" height="400"></canvas>
+                    <div id="benchmark-bars"></div>
+                    <div id="kpi-grid"></div>
+                </div>
+
+                <!-- Economy Tab -->
+                <div class="tab-content" id="tab-economy">
                     <div class="chart-section">
-                        <h3>GDP Growth Trend</h3>
-                        <canvas id="gdp-chart" width="400" height="150"></canvas>
+                        <h3>GDP Growth</h3>
+                        <canvas id="gdp-chart" width="500" height="200"></canvas>
                     </div>
                     <div class="chart-section">
-                        <h3>Sector Distribution</h3>
-                        <canvas id="sector-chart" width="400" height="150"></canvas>
+                        <h3>Economic Structure</h3>
+                        <canvas id="sector-chart" width="500" height="200"></canvas>
                     </div>
+                    <div id="sector-list"></div>
                 </div>
 
-                <!-- Sectors Tab -->
-                <div class="tab-content" id="tab-sectors">
-                    <div class="sector-list" id="sector-list"></div>
-                </div>
-
-                <!-- Districts Tab -->
-                <div class="tab-content" id="tab-districts">
-                    <div class="district-list" id="district-list"></div>
+                <!-- Regions Tab -->
+                <div class="tab-content" id="tab-regions">
+                    <div id="region-list"></div>
                 </div>
             </div>
         </div>
 
-        <!-- BOTTOM TIMELINE BAR -->
+        <!-- TIMELINE BAR -->
         <div class="timeline-bar">
             <div class="timeline-controls">
-                <button id="btn-prev-turn" class="timeline-btn" title="Previous Year">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-                </button>
-                <button id="btn-next-turn" class="timeline-btn btn-advance" title="Advance Year">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                <button id="btn-next-turn" class="timeline-btn btn-advance">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
                     <span>Advance Year</span>
                 </button>
             </div>
             <div class="timeline-track">
-                <input type="range" id="timeline-slider" min="2025" max="2055" value="2025" step="1" disabled>
+                <input type="range" id="timeline-slider" min="2025" max="2075" value="2025" step="1" disabled>
                 <div class="timeline-labels">
                     <span>2025</span>
-                    <span>2035</span>
-                    <span>2045</span>
+                    <span>2040</span>
                     <span>2055</span>
+                    <span>2075</span>
                 </div>
             </div>
             <div class="timeline-info">
-                <span class="turn-label">Turn <span id="turn-number">1</span>/30</span>
+                <span class="turn-label">Turn <span id="turn-number">1</span>/50</span>
             </div>
         </div>
     </div>
@@ -198,12 +220,12 @@
     <!-- ============ EVENT MODAL ============ -->
     <div id="event-modal" class="modal-overlay hidden">
         <div class="modal-card event-card">
-            <div class="event-icon" id="event-icon">⚡</div>
+            <div class="event-icon" id="event-icon"></div>
             <div class="event-tag" id="event-tag">EVENT</div>
             <h2 id="event-title">Event Title</h2>
             <p id="event-description">Event description goes here.</p>
-            <div class="event-effects" id="event-effects"></div>
-            <div class="event-choices" id="event-choices"></div>
+            <div id="event-effects"></div>
+            <div id="event-choices"></div>
         </div>
     </div>
 
@@ -211,59 +233,77 @@
     <div id="policy-modal" class="modal-overlay hidden">
         <div class="modal-card policy-card">
             <div class="modal-header">
-                <h2>Policy & Investment Decisions</h2>
-                <button id="btn-close-policy" class="icon-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <h2>Policy &amp; Investment</h2>
+                <button id="btn-close-policy" class="icon-btn" title="Close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
                 </button>
             </div>
             <div class="policy-budget-bar">
                 <span>Remaining Budget: </span>
-                <span id="policy-budget-remaining" class="budget-highlight">₦0B</span>
+                <span id="policy-budget-remaining" class="budget-highlight">$0.0B</span>
             </div>
-            <div class="policy-categories" id="policy-categories"></div>
-            <div class="policy-list" id="policy-list"></div>
+            <div id="policy-categories"></div>
+            <div id="policy-list"></div>
             <div class="modal-footer">
-                <button id="btn-confirm-policies" class="btn-primary">Confirm Decisions</button>
+                <button id="btn-confirm-policies" class="btn-primary">Confirm Policies</button>
             </div>
         </div>
     </div>
 
-    <!-- ============ DISTRICT DETAIL MODAL ============ -->
-    <div id="district-modal" class="modal-overlay hidden">
-        <div class="modal-card district-detail-card">
+    <!-- ============ REGION MODAL ============ -->
+    <div id="region-modal" class="modal-overlay hidden">
+        <div class="modal-card region-detail-card">
             <div class="modal-header">
-                <h2 id="district-detail-name">District Name</h2>
-                <button id="btn-close-district" class="icon-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <h2 id="region-detail-name">Region Name</h2>
+                <button id="btn-close-region" class="icon-btn" title="Close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
                 </button>
             </div>
-            <div class="district-detail-content" id="district-detail-content"></div>
+            <div id="region-detail-content"></div>
         </div>
     </div>
 
     <!-- ============ GAME OVER SCREEN ============ -->
     <div id="gameover-screen" class="modal-overlay hidden">
         <div class="modal-card gameover-card">
-            <div class="gameover-icon">🏆</div>
+            <div class="gameover-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="1.5">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 7 7 7"/>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 17 7 17 7"/>
+                    <path d="M4 22h16"/>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20 7 22"/>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20 17 22"/>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                </svg>
+            </div>
             <h1>Simulation Complete</h1>
-            <p class="gameover-subtitle">Lagos 2025–2055: Your Legacy</p>
-            <div class="gameover-stats" id="gameover-stats"></div>
+            <p class="gameover-subtitle">50 Years of Development: Your Legacy</p>
+            <div id="gameover-pillars"></div>
+            <div id="gameover-stats"></div>
             <div class="gameover-grade">
-                <span class="grade-label">Overall Grade</span>
-                <span class="grade-value" id="gameover-grade">A</span>
+                <span class="grade-label">Final Grade</span>
+                <span class="grade-value" id="gameover-grade">--</span>
             </div>
-            <div class="gameover-actions">
-                <button id="btn-play-again" class="btn-primary btn-glow">Play Again</button>
-            </div>
+            <div class="gameover-achievements"></div>
+            <button id="btn-play-again" class="btn-primary btn-glow">Play Again</button>
         </div>
     </div>
 
-    <!-- ============ NOTIFICATION TOAST ============ -->
+    <!-- ============ TOAST CONTAINER ============ -->
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- SCRIPTS -->
+    <!-- ============ SCRIPTS ============ -->
+    <script src="js/scoring.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/countries.js"></script>
+    <script src="js/regions.js"></script>
     <script src="js/engine.js"></script>
-    <script src="js/districts.js"></script>
     <script src="js/policies.js"></script>
     <script src="js/events.js"></script>
     <script src="js/ui.js"></script>
